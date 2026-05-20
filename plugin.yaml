@@ -1,0 +1,36 @@
+name: meshtastic-platform
+label: Meshtastic
+kind: platform
+version: 1.0.0
+description: >
+  Meshtastic LoRa radio gateway adapter for Hermes Agent. Connects to a local
+  Meshtastic node over USB serial (or TCP) and relays text packets to/from the
+  agent. Text-only, ~200 bytes/packet, designed for the bandwidth-starved
+  LoRa mesh. Builds on the meshtastic + pypubsub Python packages.
+author: firefly
+requires_env: []
+optional_env:
+  - name: MESHTASTIC_PORT
+    description: "Serial device path of the attached node (default: /dev/ttyUSB0)"
+    prompt: "Serial device"
+    password: false
+  - name: MESHTASTIC_HOST
+    description: "TCP hostname/IP of a networked Meshtastic node (overrides serial)"
+    prompt: "TCP host (optional)"
+    password: false
+  - name: MESHTASTIC_CHANNEL_INDEX
+    description: "Default channel index for outbound broadcasts (default: 0)"
+    prompt: "Channel index"
+    password: false
+  - name: MESHTASTIC_HOME_CHANNEL
+    description: "Target node id (!hex) or channel (#N) for cron / notification delivery"
+    prompt: "Home chat id"
+    password: false
+  - name: MESHTASTIC_ALLOWED_NODES
+    description: "Comma-separated !hex node IDs allowed to talk to the bot"
+    prompt: "Allowed node IDs"
+    password: false
+  - name: MESHTASTIC_ALLOW_ALL
+    description: "Allow any node to talk to the bot (dev only; true/false)"
+    prompt: "Allow all nodes? (true/false)"
+    password: false
